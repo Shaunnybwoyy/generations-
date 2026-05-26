@@ -14,11 +14,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
-        }val edtYear = findViewById<EditText>(R.id.edtYear)
+        }
+
+        val edtYear = findViewById<EditText>(R.id.edtYear)
         val btnCheck = findViewById<Button>(R.id.btnCheck)
         val txtResult = findViewById<TextView>(R.id.txtResult)
 
@@ -39,5 +42,10 @@ class MainActivity : AppCompatActivity() {
                     in 1997..2012 -> getString(R.string.generation_z)
                     in 2013..2025 -> getString(R.string.generation_alpha)
                     else -> getString(R.string.year_out_of_range)
+                }
+
+                txtResult.text = result
+            }
+        }
     }
 }
